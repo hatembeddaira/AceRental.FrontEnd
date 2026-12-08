@@ -8,9 +8,21 @@ import { LumiereComponent } from './location/lumiere/lumiere.component';
 import { PackComponent } from './location/pack/pack.component';
 import { EquipmentComponent } from './location/equipment/equipment.component';
 import { BasketComponent } from './basket/basket.component';
+import { DjComponent } from './dj/dj.component';
+import { AlbumComponent } from './album/album.component';
 
 const routes: Routes = [
-  {path:'', data: { breadcrumb: 'Acceuil' }, component:AcceuilComponent},
+  {path:'', component:AcceuilComponent},
+  {path:'album', data: {
+    breadcrumb: 'Album photo',
+    breadcrumbParents: [
+      { label: 'Acceuil', url: '/' }
+    ]}, component:AlbumComponent},
+  {path:'dj', data: {
+    breadcrumb: 'DJ',
+    breadcrumbParents: [
+      { label: 'Acceuil', url: '/' }
+    ]}, component:DjComponent},
   {path:'services', data: { breadcrumb: 'Service' }, component:ServicesComponent},
   {path:'installation', data: { 
     breadcrumb: 'Installation', 

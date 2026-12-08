@@ -1,0 +1,10 @@
+
+table {
+  width: 100%;
+}
+
+.mat-column-StartDate,
+.mat-column-EndDate {
+  flex: 0 0 150px;
+}
+

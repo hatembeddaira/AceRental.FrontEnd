@@ -1,0 +1,200 @@
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container-fluid">
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <a class="navbar-brand" routerLink="/">ACE SOUND</a>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            routerLink="/"
+            >Home</a
+          >
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/dj">DJ</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            id="locationDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            Location
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="locationDropdown">
+            <li><a class="dropdown-item" routerLink="/sonorisation">Sonorisation</a></li>
+            <li><a class="dropdown-item" routerLink="/lumiere">Lumière</a></li>
+            <li><a class="dropdown-item" routerLink="/jeuxartifices">Jeux d'artifices</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/installation">Installation</a>
+        </li>
+        @if (authService.canAccess(permission.BACKOFFICE_ACCESS_PERMISSION)) {
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              id="backofficeDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              BackOffice
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="backofficeDropdown">
+              <li><a class="dropdown-item" routerLink="/backoffice">Tableau de bord</a></li>
+              <li><a class="dropdown-item" routerLink="/backoffice/services">Services</a></li>
+              <li><a class="dropdown-item" routerLink="/backoffice/packs">Packs</a></li>
+              <li><a class="dropdown-item" routerLink="/backoffice/equipments">Equipements</a></li>
+              <li><a class="dropdown-item" routerLink="/backoffice/clients">Clients</a></li>
+              <li>
+                <a class="dropdown-item" routerLink="/backoffice/reservations">Reservations</a>
+              </li>
+              <li><a class="dropdown-item" routerLink="/backoffice/devis">Devis</a></li>
+              <li><a class="dropdown-item" routerLink="/backoffice/calendrier">Calendrier</a></li>
+              <li><a class="dropdown-item" routerLink="/backoffice/invoices">Factures</a></li>
+              <li>
+                <a class="dropdown-item" routerLink="/backoffice/installations">Installations</a>
+              </li>
+            </ul>
+          </li>
+        }
+      </ul>
+      <form class="d-flex">
+        <div class="input-group me-3">
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Que cherchez-vous ?"
+            aria-label="Que cherchez-vous ?"
+          />
+          <span class="btn btn-light" role="button"><i class="bi bi-search"></i></span>
+        </div>
+      </form>
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasRight"
+            aria-controls="offcanvasRight"
+            ><i class="bi bi-basket-fill"></i> Panier
+            @if (cart.count()) {
+              <span class="cart-badge" [attr.aria-label]="cart.count() + ' article(s)'">{{ cart.count() }}</span>
+            }</a
+          >
+        </li>
+        @if (authService.isAuthenticated) {
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              id="userDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i class="bi bi-person-fill"></i> {{ userName }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+              <li><a class="dropdown-item" routerLink="/profile">Profile</a></li>
+              @if (authService.canAccess(permission.RESERVATION_READ_PERMISSION)) {
+                <li>
+                <a class="dropdown-item" routerLink="/reservations">Mes réservations</a>
+                </li>
+              }
+              <li><hr class="dropdown-divider" /></li>
+              <li>
+                <a class="dropdown-item" (click)="logout()" style="cursor: pointer">Déconnexion</a>
+              </li>
+            </ul>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a class="nav-link" (click)="login()" style="cursor: pointer">Se connecter</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div
+  class="offcanvas offcanvas-end"
+  tabindex="-1"
+  id="offcanvasRight"
+  aria-labelledby="offcanvasRightLabel"
+>
+  <div class="offcanvas-header">
+    <h5 id="offcanvasRightLabel">Panier</h5>
+    <button
+      type="button"
+      class="btn-close text-reset"
+      data-bs-dismiss="offcanvas"
+      aria-label="Close"
+    ></button>
+  </div>
+  <div class="offcanvas-body cart">
+    @if (cart.items().length) {
+      <ul class="cart-list">
+        @for (item of cart.items(); track item.Type + item.Id) {
+          <li class="cart-item">
+            <div class="cart-item-info">
+              <span class="cart-item-type">{{ item.Type === 'Pack' ? 'Pack' : 'Équipement' }}</span>
+              <strong>{{ item.Name }}</strong>
+              <span class="cart-item-price">{{ item.UnitPrice }} € HT / jour</span>
+            </div>
+            <div class="cart-item-actions">
+              <div class="cart-qty" role="group" [attr.aria-label]="'Quantité de ' + item.Name">
+                <button type="button" aria-label="Diminuer la quantité" (click)="cart.setQuantity(item, item.Quantity - 1)">
+                  <i class="bi bi-dash" aria-hidden="true"></i>
+                </button>
+                <span aria-live="polite">{{ item.Quantity }}</span>
+                <button type="button" aria-label="Augmenter la quantité" (click)="cart.setQuantity(item, item.Quantity + 1)">
+                  <i class="bi bi-plus" aria-hidden="true"></i>
+                </button>
+              </div>
+              <button type="button" class="cart-remove" [attr.aria-label]="'Retirer ' + item.Name" (click)="cart.remove(item)">
+                <i class="bi bi-trash" aria-hidden="true"></i>
+              </button>
+            </div>
+          </li>
+        }
+      </ul>
+      <div class="cart-total">
+        <span>Total</span>
+        <strong>{{ cart.totalHT() }} € HT / jour</strong>
+      </div>
+      <div class="cart-actions">
+        <button type="button" class="cart-btn cart-btn--clear" [disabled]="cart.busy()" (click)="cart.clear()">
+          <i class="bi bi-trash" aria-hidden="true"></i> Vider
+        </button>
+        <button
+          type="button"
+          class="cart-btn cart-btn--book"
+          data-bs-dismiss="offcanvas"
+          [disabled]="cart.busy()"
+          (click)="book()"
+        >
+          <i class="bi bi-calendar-check" aria-hidden="true"></i> Réserver
+        </button>
+      </div>
+    } @else {
+      <p class="cart-empty">Votre panier est vide.</p>
+    }
+  </div>
+</div>

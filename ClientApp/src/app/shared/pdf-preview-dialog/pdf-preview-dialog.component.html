@@ -1,0 +1,15 @@
+<mat-dialog-content class="pdf-dialog-content">
+  <ngx-extended-pdf-viewer
+    [src]="data.pdfSrc"
+    [filenameForDownload]="data.fileName"
+    height="72vh"
+    [zoom]="'page-width'"
+  ></ngx-extended-pdf-viewer>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <div class="row w-100 m-0">
+    <div class="col-md-6 offset-md-6">
+      <button type="button" class="btn btn-dark effect btn-xs" mat-dialog-close>Fermer</button>
+    </div>
+  </div>
+</mat-dialog-actions>

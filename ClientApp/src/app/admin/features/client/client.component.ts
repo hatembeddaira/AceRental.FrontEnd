@@ -3,8 +3,10 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ClientService } from '../../../services/client.service';
+import { BootstrapToastService } from '../../../services/bootstrap-toast.service';
 import { ClientDto } from '../../../interfaces/client-dto';
 import { CommonModule } from '@angular/common';
 
@@ -23,11 +25,20 @@ import { CommonModule } from '@angular/common';
 export class ClientComponent implements OnInit {
   CiviliteH:boolean = true;
   id!: string;
+  isCreating = false;
+  saving = signal(false);
   client = signal<any>(null);
   clientForm!: FormGroup;
   clientService: ClientService;
-  constructor(route: ActivatedRoute, private fb: FormBuilder,private _clientService: ClientService){
+  constructor(
+    route: ActivatedRoute,
+    private fb: FormBuilder,
+    private _clientService: ClientService,
+    private router: Router,
+    private toast: BootstrapToastService,
+  ){
     this.id = route.snapshot.paramMap.get('id') || '';
+    this.isCreating = !this.id;
     this.clientService = _clientService;
     // Initialize form controls before async data arrives.
     this.clientForm = this.fb.group({
@@ -48,8 +59,11 @@ export class ClientComponent implements OnInit {
     });
   }
   ngOnInit(): void {
-    if (!this.id) {
-      throw new Error('Identifiant client manquant.');
+    if (this.isCreating) {
+      // Le mot de passe n'est pas géré par l'API de création de client.
+      this.clientForm.get('password')?.clearValidators();
+      this.clientForm.get('password')?.updateValueAndValidity();
+      return;
     }
 
     this.clientService.getById(this.id).subscribe({
@@ -84,11 +98,46 @@ export class ClientComponent implements OnInit {
         });
   }
   submit(): void {
-    if (this.clientForm.valid) {
-      console.log('clientForm.value', this.clientForm.value);
+    if (this.clientForm.invalid) {
+      this.clientForm.markAllAsTouched();
+      return;
     }
+
+    if (!this.isCreating) {
+      console.log('clientForm.value', this.clientForm.value);
+      return;
+    }
+
+    const value = this.clientForm.value;
+    this.saving.set(true);
+    this.clientService.create({
+      firstName: value.prenomClient,
+      lastName: value.nomClient,
+      email: value.email,
+      raisonSociale: value.raisonSociale ?? '',
+      phoneNumber: value.portable ?? '',
+      telNumber: value.tel ?? '',
+      address: value.adresse ?? '',
+      complementAdresse: value.complementAdresse ?? '',
+      city: value.ville ?? '',
+      // L'API attend un code postal numérique : 0 quand il n'est pas renseigné.
+      postalCode: String(value.codepostale || 0),
+    }).subscribe({
+      next: () => {
+        this.toast.success('Client', 'Client créé.');
+        void this.router.navigate(['/backoffice/clients']);
+      },
+      error: (error: HttpErrorResponse) => {
+        this.saving.set(false);
+        this.toast.error('Client', "Le client n'a pas pu être enregistré.", error.status);
+      },
+    });
   }
   reset(): void {
+    if (this.isCreating) {
+      this.clientForm.reset({ civilite: 'H' });
+      return;
+    }
     this.patchValue(this.client());
   }
   hasError(controlName: string, error: string): boolean {

@@ -5,6 +5,7 @@ import { ClientDto } from "./client-dto";
 import { ReservationEquipmentsDto } from "./reservation-equipments-dto";
 import { ReservationPacksDto } from "./reservation-packs-dto";
 import { ReservationServicesDto } from "./reservation-services-dto";
+import { ReservationInvoice, ReservationPayment, ReservationQuote } from "./reservation-documents";
 
 export interface ReservationDetailsDto {
     Id?: string;
@@ -24,10 +25,14 @@ export interface ReservationDetailsDto {
     Equipments: ReservationEquipmentsDto[];
     Packs: ReservationPacksDto[];
     Services: ReservationServicesDto[];
+    Quotes?: ReservationQuote[];
+    Invoices?: ReservationInvoice[];
+    Payments?: ReservationPayment[];
     // Invoices: List<InvoiceDto>;
     // Quotes: List<QuoteDto>;
     // Payments: List<PaymentDto>;
 
     CreatedAt?: Date;
     UpdatedAt?: Date;
+    CreatedBy?: string;
 }

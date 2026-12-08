@@ -1,0 +1,17 @@
+<article class="pack-card">
+  <a [routerLink]="['/pack', pack().id]" class="pack-media" [attr.aria-label]="pack().name">
+    <img [src]="pack().image" [alt]="pack().name" loading="lazy" width="600" height="400" />
+  </a>
+  <div class="pack-body">
+    <h3>{{ pack().name }}</h3>
+    <p class="pack-tagline">{{ pack().tagline }}</p>
+    @if (pack().highlights.length) {
+      <ul class="pack-list">
+        @for (highlight of pack().highlights; track highlight) {
+          <li><i class="bi bi-check2" aria-hidden="true"></i> {{ highlight }}</li>
+        }
+      </ul>
+    }
+    <a [routerLink]="['/pack', pack().id]" class="pack-cta">Voir et réserver</a>
+  </div>
+</article>

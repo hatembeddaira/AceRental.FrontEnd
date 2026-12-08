@@ -1,0 +1,15 @@
+<ul class="social">
+  @for (link of links; track link.name) {
+    <li>
+      <a
+        [href]="link.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        [attr.aria-label]="link.name + ' (nouvel onglet)'"
+        [title]="link.name"
+      >
+        <i class="bi" [class]="link.icon" aria-hidden="true"></i>
+      </a>
+    </li>
+  }
+</ul>

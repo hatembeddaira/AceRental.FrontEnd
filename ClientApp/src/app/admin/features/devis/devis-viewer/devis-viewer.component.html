@@ -1,7 +1,84 @@
-<div>
-  <button (click)="generateDevis()">Generate Devis</button>
-</div>
+﻿<ng-template #preview>
+  @switch (status()) {
+    @case ('loading') {
+      <p class="devis-info" role="status">Préparation du devis…</p>
+    }
+    @case ('error') {
+      <p class="devis-info devis-info--error" role="alert">La réservation n'a pas pu être chargée.</p>
+    }
+    @default {
+      <div class="card border-dark devis-preview">
+        <div class="card-header">
+          Aperçu du devis
+          @if (reservation()?.Client?.Email; as email) {
+            <span class="devis-recipient">· envoi à {{ email }}</span>
+          }
+        </div>
+        <ngx-extended-pdf-viewer
+          [src]="pdfSrc()"
+          [height]="isDialog ? '72vh' : '80vh'"
+          [zoom]="'page-width'"
+        ></ngx-extended-pdf-viewer>
+      </div>
+    }
+  }
+</ng-template>
 
-<div style="width : 850px">
-    <ngx-extended-pdf-viewer [src]="pdfSrc" height="80vh" [zoom]="'auto'"></ngx-extended-pdf-viewer>
-</div>
+<ng-template #validateButton>
+  @if (status() === 'ready') {
+    @if (canValidate) {
+      <button
+        type="button"
+        class="btn btn-yellow effect btn-xs"
+        [disabled]="sending()"
+        (click)="validate()"
+      >
+        <i class="bi bi-send" aria-hidden="true"></i>
+        {{ sending() ? 'Envoi en cours…' : 'Valider et envoyer le devis par e-mail' }}
+      </button>
+    } @else {
+      <p class="devis-info" role="status">
+        <i class="bi bi-info-circle" aria-hidden="true"></i>
+        Aperçu uniquement : seul un brouillon peut être transformé en devis.
+      </p>
+    }
+  }
+</ng-template>
+
+@if (isDialog) {
+  <mat-dialog-content class="devis-dialog-content">
+    <ng-container [ngTemplateOutlet]="preview" />
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <div class="row w-100 m-0">
+      <div class="col-md-6">
+        <button type="button" class="btn btn-dark effect btn-xs" mat-dialog-close [disabled]="sending()">
+          Annuler
+        </button>
+      </div>
+      <div class="col-md-6">
+        <ng-container [ngTemplateOutlet]="validateButton" />
+      </div>
+    </div>
+  </mat-dialog-actions>
+} @else {
+  <div class="container-xxl devis-page">
+    <h2>
+      Devis
+      @if (reservation(); as reservation) {
+        – réservation n° {{ reservation.ReservationNumber }}
+      }
+    </h2>
+    <div class="row align-items-center mb-3">
+      <div class="col-md-6">
+        <a [routerLink]="['/backoffice/reservation', id]" class="devis-back">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i> Retour à la réservation
+        </a>
+      </div>
+      <div class="col-md-6">
+        <ng-container [ngTemplateOutlet]="validateButton" />
+      </div>
+    </div>
+    <ng-container [ngTemplateOutlet]="preview" />
+  </div>
+}

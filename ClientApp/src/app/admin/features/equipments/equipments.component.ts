@@ -63,7 +63,7 @@ export class EquipmentsComponent implements OnInit, AfterViewInit {
     }
   }
   onRowClicked(row : any) {
-    const urlTree = this.router.createUrlTree(['/admin/equipment/', row.Id]);
+    const urlTree = this.router.createUrlTree(['/backoffice/equipment/', row.Id]);
     const url = this.router.serializeUrl(urlTree);
     window.open(window.location.origin + url, '_blank');
   }

@@ -7,7 +7,7 @@
             </mat-form-field>
         </div>
         <div class="col-md-2">
-            <button type="button" routerLink="/admin/reservation" class="btn btn-dark effect btn-m">Créer</button>
+            <button type="button" routerLink="/backoffice/reservation" class="btn btn-dark effect btn-m">Créer</button>
         </div>
     </div>
     <mat-table  [dataSource]="dataSource" matSort (matSortChange)="announceSortChange($event)" class="mat-elevation-z8">
@@ -57,18 +57,18 @@
             <mat-header-cell mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by LogisticStatus">
             Statut Logistique
             </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.LogisticStatus}} </mat-cell>
+            <mat-cell *matCellDef="let element"> {{element.LogisticStatus | statusLabel: 'logistic'}} </mat-cell>
         </ng-container>
         <ng-container matColumnDef="FinancialStatus">
             <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by FinancialStatus">
             Statut Financier
             </mat-header-cell>
-            <mat-cell *matCellDef="let element"> {{element.FinancialStatus}} </mat-cell>
+            <mat-cell *matCellDef="let element"> {{element.FinancialStatus | statusLabel: 'financial'}} </mat-cell>
         </ng-container>
         <!-- <ng-container matColumnDef="edit">
             <mat-header-cell *matHeaderCellDef >Edit</mat-header-cell>
             <mat-cell *matCellDef="let element">
-                <a type="button" [routerLink]="['/admin/reservation/', element.Id]" target="_blank" class="btn btn-dark effect btn-xs">Afficher</a>
+                <a type="button" [routerLink]="['/backoffice/reservation/', element.Id]" target="_blank" class="btn btn-dark effect btn-xs">Afficher</a>
             </mat-cell>
         </ng-container> -->
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>

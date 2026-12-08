@@ -1,0 +1,33 @@
+.mat-column-Quantity input {
+  width: 50px;
+  background-color: transparent !important;
+}
+
+.mat-column-UnitPrice input {
+  width: 70px;
+  background-color: transparent !important;
+}
+
+.unit-price {
+  display: inline-block;
+  min-width: 70px;
+  margin-right: 4px;
+  text-align: right;
+}
+
+.mat-column-Delete {
+  flex: 0 0 40px;
+}
+
+.delete-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.delete-button:hover,
+.delete-button:focus-visible {
+  color: #dc3545;
+}

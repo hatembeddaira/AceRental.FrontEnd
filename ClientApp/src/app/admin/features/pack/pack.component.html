@@ -1,1 +1,47 @@
-<p>pack.component works!</p>
+<form class="container-xxl" [formGroup]="form" (ngSubmit)="submit()">
+  <h2>{{ isCreating ? 'Nouveau pack' : 'Modifier le pack' }}</h2>
+  <div class="row">
+    <div class="col-md-8">
+      <app-items-table [products]="products()" [rows]="rows()" (rowsChange)="onRowsChange($event)" [priceEditable]="false" />
+    </div>
+    <div class="col-md-4">
+      <div class="card border-dark">
+        <div class="card-header">Détails du pack</div>
+        <div class="card-body">
+          <mat-form-field class="example-full-width">
+            <mat-label>Référence</mat-label>
+            <input matInput type="text" formControlName="reference" />
+            @if (hasError('reference', 'required')) {
+              <mat-error>La référence est obligatoire</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field class="example-full-width">
+            <mat-label>Nom</mat-label>
+            <input matInput type="text" formControlName="name" />
+            @if (hasError('name', 'required')) {
+              <mat-error>Le nom est obligatoire</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field class="example-full-width">
+            <mat-label>Prix de location (J) HT (€)</mat-label>
+            <input matInput type="number" min="0" step="0.01" formControlName="dailyPriceHT" />
+            @if (hasError('dailyPriceHT', 'required') || hasError('dailyPriceHT', 'min')) {
+              <mat-error>Le prix doit être un nombre positif</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field class="example-full-width">
+            <mat-label>Description</mat-label>
+            <textarea matInput rows="3" formControlName="description"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="justify-content: flex-end">
+    <button type="submit" class="btn btn-yellow effect btn-xs" style="margin: 15px 12px 0 0; width: 250px" [disabled]="saving()">
+      Enregistrer
+    </button>
+    <a routerLink="/backoffice/packs" class="btn btn-dark effect btn-xs" style="margin: 15px 12px 0 0; width: 250px">Annuler</a>
+  </div>
+</form>

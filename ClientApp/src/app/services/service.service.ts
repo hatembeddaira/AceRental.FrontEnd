@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { filter, map, Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment.development';
@@ -13,19 +13,15 @@ export class ServiceService {
 
   get(): Observable<ServiceDto[]> {
     return this.http.get<{ '@odata.context'?: string; value: ServiceDto[] }>(`${this.apiUrl}`).pipe(
-      map(response => response.value || []),
-      tap(() => null)
+      map((response) => response.value || []),
+      tap(() => null),
     );
   }
   getById(id: string): Observable<ServiceDto | null> {
-    
     return this.http
-      .get<ServiceDto | { '@odata.context'?: string; value: ServiceDto }>(`${this.apiUrl}(${id})`, {
-            params: new HttpParams()
-                .set('$expand', 'Client,Payments,Quotes,Invoices,Services($expand=Service),Packs($expand=Pack),Equipments($expand=Equipment)')
-        })
+      .get<ServiceDto | { '@odata.context'?: string; value: ServiceDto }>(`${this.apiUrl}(${id})`)
       .pipe(
-        map(response => {
+        map((response) => {
           if (!response) {
             return null;
           }
@@ -33,7 +29,25 @@ export class ServiceService {
           //   return response.value || null;
           // }
           return response as ServiceDto;
-        })
+        }),
       );
   }
+
+  // La création attend « dailyPriceHT » (CreateServiceCommand), la modification « priceHT » (UpdateServiceCommand).
+  create(service: ServicePayload): Observable<ServiceDto> {
+    return this.http.post<ServiceDto>(this.apiUrl, service);
+  }
+
+  update(id: string, service: ServicePayload): Observable<unknown> {
+    return this.http.patch(`${this.apiUrl}(${id})`, service);
+  }
+}
+
+// Le type est envoyé sous forme de texte (Labor, Transport, Repair), comme le renvoie l'API OData.
+export interface ServicePayload {
+  reference: string;
+  name: string;
+  type: string;
+  dailyPriceHT: number;
+  isDailyPrice: boolean;
 }

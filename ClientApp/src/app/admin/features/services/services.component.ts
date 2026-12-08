@@ -59,7 +59,7 @@ private _liveAnnouncer = inject(LiveAnnouncer);
     }
   }
   onRowClicked(row : any) {
-    const urlTree = this.router.createUrlTree(['/admin/service/', row.Id]);
+    const urlTree = this.router.createUrlTree(['/backoffice/service/', row.Id]);
     const url = this.router.serializeUrl(urlTree);
     window.open(window.location.origin + url, '_blank');
   }

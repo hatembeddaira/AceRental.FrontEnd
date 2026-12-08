@@ -1,0 +1,217 @@
+<div class="auth-page">
+
+  <div class="auth-card">
+
+    <div class="auth-header">
+      <h1>
+        {{ mode() === 'login' ? 'Bienvenue 👋' : 'Créer un compte' }}
+      </h1>
+
+      <p>
+        {{
+          mode() === 'login'
+            ? 'Connectez-vous à votre compte'
+            : 'Créez votre compte gratuitement'
+        }}
+      </p>
+    </div>
+
+    <div class="tabs">
+      <button
+        type="button"
+        [class.active]="mode() === 'login'"
+        (click)="setMode('login')">
+        Connexion
+      </button>
+
+      <button
+        type="button"
+        [class.active]="mode() === 'register'"
+        (click)="setMode('register')">
+        Inscription
+      </button>
+    </div>
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      class="auth-form">
+
+      @if (mode() === 'register') {
+        <div class="field">
+          <label for="name">Nom</label>
+
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Jean Dupont"
+            autocomplete="name"
+          />
+
+          @if (
+            form.controls.name.invalid &&
+            form.controls.name.touched
+          ) {
+            <small>Le nom est obligatoire.</small>
+          }
+        </div>
+      }
+
+      <div class="field">
+        <label for="email">Email</label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="vous@exemple.com"
+          autocomplete="email"
+        />
+
+        @if (
+          form.controls.email.invalid &&
+          form.controls.email.touched
+        ) {
+          <small>
+            @if (form.controls.email.hasError('required')) {
+              L'email est obligatoire.
+            }
+
+            @if (form.controls.email.hasError('email')) {
+              L'email n'est pas valide.
+            }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          autocomplete="{{
+            mode() === 'login'
+              ? 'current-password'
+              : 'new-password'
+          }}"
+        />
+
+        @if (
+          form.controls.password.invalid &&
+          form.controls.password.touched
+        ) {
+          <small>
+            Le mot de passe doit contenir au moins 8 caractères.
+          </small>
+        }
+      </div>
+
+      @if (mode() === 'register') {
+        <div class="field">
+          <label for="confirmPassword">
+            Confirmation du mot de passe
+          </label>
+
+          <input
+            id="confirmPassword"
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="••••••••"
+            autocomplete="new-password"
+          />
+
+          @if (
+            form.controls.confirmPassword.touched &&
+            form.controls.confirmPassword.value !==
+              form.controls.password.value
+          ) {
+            <small>
+              Les mots de passe ne correspondent pas.
+            </small>
+          }
+        </div>
+      }
+
+      @if (mode() === 'login') {
+        <div class="forgot-password">
+          <a href="/forgot-password">
+            Mot de passe oublié ?
+          </a>
+        </div>
+      }
+
+      @if (error()) {
+        <div class="error">
+          {{ error() }}
+        </div>
+      }
+
+      @if (success()) {
+        <div class="registration-success">
+          {{ success() }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="loading()">
+
+        @if (loading()) {
+          Chargement...
+        } @else {
+          {{ mode() === 'login' ? 'Se connecter' : 'Créer mon compte' }}
+        }
+      </button>
+
+    </form>
+
+    <div class="separator">
+      <span>ou</span>
+    </div>
+
+    <button
+      type="button"
+      class="google-button"
+      (click)="loginWithGoogle()">
+
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        aria-hidden="true">
+
+        <path
+          fill="#4285F4"
+          d="M21.35 12.23c0-.78-.07-1.53-.2-2.25H12v4.26h5.23a4.47 4.47 0 0 1-1.94 2.93v2.43h3.14c1.84-1.69 2.92-4.18 2.92-7.37Z"/>
+
+        <path
+          fill="#34A853"
+          d="M12 21.6c2.63 0 4.84-.87 6.45-2.35l-3.14-2.43c-.87.58-1.98.93-3.31.93-2.54 0-4.69-1.72-5.46-4.03H3.3v2.51A9.74 9.74 0 0 0 12 21.6Z"/>
+
+        <path
+          fill="#FBBC05"
+          d="M6.54 13.72A5.86 5.86 0 0 1 6.23 12c0-.6.1-1.18.31-1.72V7.77H3.3A9.74 9.74 0 0 0 2.27 12c0 1.57.38 3.05 1.03 4.23l3.24-2.51Z"/>
+
+        <path
+          fill="#EA4335"
+          d="M12 6.25c1.43 0 2.71.49 3.72 1.45l2.79-2.79C16.83 3.3 14.63 2.4 12 2.4a9.74 9.74 0 0 0-8.7 5.37l3.24 2.51C7.31 7.97 9.46 6.25 12 6.25Z"/>
+      </svg>
+
+      Continuer avec Google
+    </button>
+
+    <p class="terms">
+      En continuant, vous acceptez nos
+      <a href="/terms">conditions d'utilisation</a>
+      et notre
+      <a href="/privacy">politique de confidentialité</a>.
+    </p>
+
+  </div>
+
+</div>

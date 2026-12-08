@@ -1,98 +1,174 @@
-<div class="container-xxl">
-    <div class="row packs">
-        <div class="col-md-3 ">
-            <div class="pack-post card">
-                <div class="pack-post-img" >
-                    <a >
-                        <img alt="Pack Re" src="/assets/img/PackDo.jpg">
-                    </a>
-                </div>
-                <div class="pack-post-info">
-                    <div class="title">
-                            <h4 class="post-title m-b0">PACK DO</h4>
-                        </div>
-                        <div class="text">
-                            <p>
-                                Pack DO c'est un pack idéal pour une surface de 300m² à 400m² et 
-                                plus de 4 musiciens.
-Notre pack se compose de :
-1 console YAMAHA mg24/14fx
-2 enceintes façade YAMAHA DSR 115 (2 * 1300 watts)
-2 caisson de basse montarbo (2 * 1300 watts)
-2 enceintes retour/façade RCF ART 325 passive (2 * 500 watts)
-2 enceintes retour/façade Montarbo W400 (2 * 400 watts)
-1 amplificateur The t.amp TSA 4-700 (4 * 500 watts)
-Pieds micros
-Micros filaire
-1 micro sans fil shure BLX24/PG58
-tous câblage nécessaire
+<section class="sono-section">
+  <div class="container-xxl">
+    <h2 #packsTitle>Nos packs sonorisation</h2>
+    <p class="sono-lead">
+      Des packs son complets pour vos concerts, mariages et soirées : livrés, installés et réglés par
+      notre technicien.
+    </p>
 
-OPTION COMPRISES:
-Livraison gratuite (rayon de 20 km), Installation, la présence d'un technicien de son sur place PENDANT TOUT L'EVENEMENT.
+    @switch (packsStatus()) {
+      @case ('loading') {
+        <p class="sono-state" role="status">Chargement des packs…</p>
+      }
+      @case ('error') {
+        <p class="sono-state sono-state--error" role="alert">
+          Les packs n'ont pas pu être chargés. Réessayez plus tard.
+        </p>
+      }
+      @default {
+        @if (packs().length) {
+          <div class="row g-4">
+            @for (pack of pagedPacks(); track pack.Id) {
+              <div class="col-12 col-sm-6 col-lg-3">
+                <article class="equipment-card">
+                  @if (isPromo(pack.Id)) {
+                    <span class="promo-badge">Promo -{{ discountPercent }} %</span>
+                  }
+                  <div class="equipment-media" aria-hidden="true">
+                    <i class="bi bi-collection"></i>
+                  </div>
+                  <div class="equipment-body">
+                    <span class="equipment-category">Pack</span>
+                    <h3>{{ pack.Name }}</h3>
+                    <p class="equipment-reference">Réf. {{ pack.Reference }}</p>
+                    <p class="equipment-price">
+                      {{ priceOf(pack) }} €
+                      @if (isPromo(pack.Id)) {
+                        <s class="equipment-old-price"><span class="visually-hidden">au lieu de </span>{{ pack.DailyPriceHT }} €</s>
+                      }
+                      <span>HT / jour</span>
+                    </p>
+                    <div class="equipment-actions">
+                      <a [routerLink]="['/pack', pack.Id]" class="equipment-link">
+                        Voir le détail <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                      </a>
+                      <button
+                        type="button"
+                        class="equipment-add"
+                        [attr.aria-label]="'Ajouter ' + pack.Name + ' au panier'"
+                        (click)="addToCart('Pack', pack)"
+                      >
+                        <i class="bi bi-basket" aria-hidden="true"></i> Ajouter
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            }
+          </div>
+          <app-pagination
+            label="Pagination des packs"
+            [page]="packPage()"
+            [pageCount]="packPageCount()"
+            (pageChange)="changePage(packPage, $event, packsTitle)"
+          />
+        } @else {
+          <p class="sono-state">Aucun pack disponible pour le moment.</p>
+        }
+      }
+    }
+  </div>
+</section>
 
-NB :
-- Le prix c'est pour une prestation de 4h max.
-- Pour toute prestation de plus de 4h le prix sera sur devis.
-- Pour toute prestation avec un besoin spécifique le prix sera sur devis.
+<section class="sono-section sono-equipments" aria-labelledby="equipments-title">
+  <div class="container-xxl">
+    <h2 id="equipments-title" #equipmentsTitle>Nos équipements</h2>
+    <p class="sono-lead">Louez aussi le matériel à l'unité pour compléter votre installation.</p>
 
-Conditions:
-30% du montant payé lors de la réservation
-70% du reste payé avant 24h</p>
-                        </div>
-                        <div class="readmore">
-                            <span>
-                                <a [routerLink]="['/pack/1']" data-hover="Read More" class="site-button-link" >Read More <i class="fa fa-angle-right arrow-animation"></i></a>
-                            </span>
-                        </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="pack-post card">
-                <div class="pack-post-img" >
-                    <a >
-                        <img alt="Pack Re" src="/assets/img/PackSol.jpg">
-                    </a>
-                </div>
-                <div class="pack-post-info">
-                    <div class="title">
-                            <h4 class="post-title m-b0">Pack sol</h4>
-                        </div>
-                        <div class="text">
-                            <p>Today we can tell you, thanks to your passion, hard work creativity.</p>
-                        </div>
-                        <div class="readmore">
-                            <span>
-                                <a data-hover="Read More" class="site-button-link" [routerLink]="['/pack/2']">Read More <i class="fa fa-angle-right arrow-animation"></i></a>
-                            </span>
-                        </div>
-                </div>
-            </div>
-        </div>    
-        <div class="col-md-3">
-            <div class="pack-post card">
-                <div class="pack-post-img" >
-                    <a >
-                        <img alt="Pack Re" src="/assets/img/PackRe.jpg">
-                    </a>
-                </div>
-                <div class="pack-post-info">
-                    <div class="title">
-                            <h4 class="post-title m-b0">Pack re</h4>
-                        </div>
-                        <div class="text">
-                            <p>Today we can tell you, thanks to your passion, hard work creativity.</p>
-                        </div>
-                        <div class="readmore">
-                            <span>
-                                <a data-hover="Read More" class="site-button-link" [routerLink]="['/pack/3']">Read More <i class="fa fa-angle-right arrow-animation"></i></a>
-                            </span>
-                        </div>
-                </div>
-            </div>
-        </div>        
-    </div>
-</div>
+    @switch (equipmentsStatus()) {
+      @case ('loading') {
+        <p class="sono-state" role="status">Chargement des équipements…</p>
+      }
+      @case ('error') {
+        <p class="sono-state sono-state--error" role="alert">
+          Les équipements n'ont pas pu être chargés. Réessayez plus tard.
+        </p>
+      }
+      @default {
+        @if (categories().length > 2) {
+          <div class="sono-filters" role="group" aria-label="Filtrer par catégorie">
+            @for (category of categories(); track category) {
+              <button
+                type="button"
+                class="sono-chip"
+                [class.sono-chip--active]="selectedCategory() === category"
+                [attr.aria-pressed]="selectedCategory() === category"
+                (click)="selectCategory(category)"
+              >
+                {{ category }}
+              </button>
+            }
+          </div>
+        }
 
+        @if (filteredEquipments().length) {
+          <div class="row g-4">
+            @for (equipment of pagedEquipments(); track equipment.Id) {
+              <div class="col-12 col-sm-6 col-lg-3">
+                <article class="equipment-card">
+                  @if (isPromo(equipment.Id)) {
+                    <span class="promo-badge">Promo -{{ discountPercent }} %</span>
+                  }
+                  <div class="equipment-media" aria-hidden="true">
+                    <i class="bi" [class]="categoryIcon(equipment.Category)"></i>
+                  </div>
+                  <div class="equipment-body">
+                    <span class="equipment-category">{{ equipment.Category }}</span>
+                    <h3>{{ equipment.Name }}</h3>
+                    <p class="equipment-reference">Réf. {{ equipment.Reference }}</p>
+                    <p class="equipment-price">
+                      {{ priceOf(equipment) }} €
+                      @if (isPromo(equipment.Id)) {
+                        <s class="equipment-old-price"><span class="visually-hidden">au lieu de </span>{{ equipment.DailyPriceHT }} €</s>
+                      }
+                      <span>HT / jour</span>
+                    </p>
+                    <div class="equipment-actions">
+                      <a [routerLink]="['/equipment', equipment.Id]" class="equipment-link">
+                        Voir le détail <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                      </a>
+                      <button
+                        type="button"
+                        class="equipment-add"
+                        [attr.aria-label]="'Ajouter ' + equipment.Name + ' au panier'"
+                        (click)="addToCart('Equipment', equipment)"
+                      >
+                        <i class="bi bi-basket" aria-hidden="true"></i> Ajouter
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            }
+          </div>
+          <app-pagination
+            label="Pagination des équipements"
+            [page]="equipmentPage()"
+            [pageCount]="equipmentPageCount()"
+            (pageChange)="changePage(equipmentPage, $event, equipmentsTitle)"
+          />
+        } @else {
+          <p class="sono-state">Aucun équipement disponible pour le moment.</p>
+        }
+      }
+    }
+  </div>
+</section>
 
-
+<section class="sono-section sono-section-light">
+  <div class="container-xxl">
+    <h2>Bon à savoir</h2>
+    <ul class="sono-conditions">
+      @for (condition of conditions; track condition.text) {
+        <li>
+          <i class="bi" [class]="condition.icon" aria-hidden="true"></i>
+          <span>{{ condition.text }}</span>
+        </li>
+      }
+    </ul>
+    <p class="sono-help">
+      Un doute sur le pack adapté ?
+      <a [href]="'tel:' + phone" class="sono-help-link">Appelez-nous au {{ phoneLabel }}</a>
+    </p>
+  </div>
+</section>

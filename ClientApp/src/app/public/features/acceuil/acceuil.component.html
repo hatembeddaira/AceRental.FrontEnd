@@ -1,3 +1,247 @@
-<div class="container-xxl">
-  <p>acceuil.component works!</p>
+<div class="home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container-xxl hero-inner">
+      <p class="eyebrow">Location son · lumière · installation</p>
+      <h1 id="hero-title">Le son et la lumière de votre événement, clé en main</h1>
+      <p class="hero-lead">
+        Dites-nous ce que vous organisez : nous vous proposons le matériel adapté, livré, installé
+        et réglé par un technicien.
+      </p>
+
+      <form class="finder" (submit)="search($event)">
+        <div class="finder-types" role="group" aria-label="Type d'événement">
+          @for (type of eventTypes; track type) {
+            <button
+              type="button"
+              class="chip"
+              [class.chip-active]="eventType() === type"
+              [attr.aria-pressed]="eventType() === type"
+              (click)="selectEventType(type)"
+            >
+              {{ type }}
+            </button>
+          }
+        </div>
+
+        <div class="finder-fields">
+          <label class="field">
+            <span>Du</span>
+            <input
+              type="date"
+              [min]="today"
+              [value]="start()"
+              (input)="setStart($any($event.target).value)"
+            />
+          </label>
+          <label class="field">
+            <span>Au</span>
+            <input
+              type="date"
+              [min]="start() || today"
+              [value]="end()"
+              (input)="end.set($any($event.target).value)"
+            />
+          </label>
+          <label class="field">
+            <span>Invités</span>
+            <input
+              type="number"
+              min="1"
+              inputmode="numeric"
+              placeholder="Ex. 80"
+              [value]="guests()"
+              (input)="guests.set($any($event.target).value)"
+            />
+          </label>
+          <label class="field">
+            <span>Ville</span>
+            <input
+              type="text"
+              autocomplete="address-level2"
+              placeholder="Ex. Lyon"
+              [value]="city()"
+              (input)="city.set($any($event.target).value)"
+            />
+          </label>
+          <button type="submit" class="btn-cta finder-submit">
+            Voir les packs <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </form>
+
+      <p class="hero-help">
+        Besoin d'un conseil ?
+        <a [href]="'tel:' + phone" class="hero-link">Appelez-nous au {{ phoneLabel }}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Nos engagements">
+    <div class="container-xxl trust-grid">
+      @for (item of trustItems; track item.title) {
+        <div class="trust-item">
+          <i class="bi" [class]="item.icon" aria-hidden="true"></i>
+          <div>
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.text }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="promo" aria-label="Promotion en cours">
+    <div class="container-xxl promo-inner">
+      <div>
+        <span class="promo-badge">{{ promo.badge }}</span>
+        <p class="promo-title">{{ promo.title }}</p>
+        <p class="promo-text">{{ promo.text }}</p>
+      </div>
+      <a [routerLink]="promo.link" class="btn-cta">{{ promo.cta }}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-xxl">
+      <h2>Nos packs</h2>
+      <div class="row g-4">
+        @for (pack of packs; track pack.id) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <app-pack-card [pack]="pack" />
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container-xxl">
+      <h2>Nos services</h2>
+      <div class="row g-4">
+        @for (service of services; track service.title) {
+          <div class="col-12 col-md-6 col-lg-3">
+            <a [routerLink]="service.link" class="service-tile">
+              <i class="bi" [class]="service.icon" aria-hidden="true"></i>
+              <h3>{{ service.title }}</h3>
+              <p>{{ service.text }}</p>
+              <span class="service-more">Découvrir <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-xxl">
+      <h2>Nos réalisations</h2>
+      <div class="filters" role="group" aria-label="Filtrer les réalisations">
+        @for (filter of realisationFilters; track filter) {
+          <button
+            type="button"
+            class="chip chip-light"
+            [class.chip-active]="realisationFilter() === filter"
+            [attr.aria-pressed]="realisationFilter() === filter"
+            (click)="realisationFilter.set(filter)"
+          >
+            {{ filter }}
+          </button>
+        }
+      </div>
+      <div class="row g-4">
+        @for (item of realisations(); track item.title) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="realisation">
+              <div class="realisation-media" [class.realisation-placeholder]="!item.image">
+                @if (item.image) {
+                  <img [src]="item.image" [alt]="item.title" loading="lazy" />
+                } @else {
+                  <i class="bi" [class]="item.icon" aria-hidden="true"></i>
+                }
+                <span class="realisation-tag">{{ item.type }}</span>
+              </div>
+              <div class="realisation-body">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+                @if (item.packId) {
+                  <a [routerLink]="['/pack', item.packId]" class="realisation-link">
+                    Voir le {{ item.packName }} <i class="bi bi-arrow-right"></i>
+                  </a>
+                }
+              </div>
+            </article>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container-xxl">
+      <div class="section-head">
+        <h2>Album photo</h2>
+        <a routerLink="/album" class="section-link">
+          Voir tout l'album <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+      <app-album-gallery [limit]="6" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-xxl">
+      <h2>Comment ça marche</h2>
+      <ol class="steps">
+        @for (step of steps; track step.title; let i = $index) {
+          <li class="step">
+            <span class="step-number">{{ i + 1 }}</span>
+            <strong>{{ step.title }}</strong>
+            <span>{{ step.text }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container-xxl final-cta-inner">
+      <div>
+        <p class="final-cta-title">Un besoin spécifique ?</p>
+        <p class="final-cta-text">
+          Pour une prestation de plus de 4 h ou un besoin particulier, le tarif est établi sur
+          devis.
+        </p>
+      </div>
+      <div class="final-cta-actions">
+        <a [href]="'tel:' + phone" class="btn-cta"
+          ><i class="bi bi-telephone"></i> {{ phoneLabel }}</a
+        >
+        <a routerLink="/sonorisation" class="btn-outline">Voir les packs</a>
+      </div>
+    </div>
+    <div class="final-cta-bottom">
+      <div class="container-xxl">
+        <div class="row g-5">
+          <div class="col-12 col-lg-7">
+            <p class="final-cta-title">Newsletter</p>
+            <p class="final-cta-text final-cta-bottom-lead">
+              Recevez nos offres et nos actualités directement dans votre boîte mail.
+            </p>
+            <app-newsletter-form />
+          </div>
+          <div class="col-12 col-lg-5 final-cta-address">
+            <p class="final-cta-title">Nous trouver</p>
+            <address class="final-cta-contact">
+              <a [href]="mapUrl" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i> {{ address }}
+              </a>
+              <a [href]="'mailto:' + email"
+                ><i class="bi bi-envelope" aria-hidden="true"></i> {{ email }}</a
+              >
+            </address>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>

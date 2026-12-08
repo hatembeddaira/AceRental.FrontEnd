@@ -1,10 +1,10 @@
-import { ServiceType } from "../Enum/service-type";
+import { ServiceType } from '../Enum/service-type';
 
 export interface ServiceDto {
-    Id: string;
-    Reference: string;
-    Name: string;
-    Type: ServiceType;
-    PriceHT: number;
-    IsDailyPrice: boolean;
+  Id: string;
+  Reference: string;
+  Name: string;
+  Type: ServiceType;
+  DailyPriceHT: number;
+  IsDailyPrice: boolean;
 }

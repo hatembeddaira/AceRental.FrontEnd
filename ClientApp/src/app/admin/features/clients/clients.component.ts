@@ -67,7 +67,7 @@ export class ClientsComponent implements OnInit, AfterViewInit {
     }
   }
   onRowClicked(row : any) {
-    const urlTree = this.router.createUrlTree(['/admin/client/', row.Id]);
+    const urlTree = this.router.createUrlTree(['/backoffice/client/', row.Id]);
     const url = this.router.serializeUrl(urlTree);
     window.open(window.location.origin + url, '_blank');
   }

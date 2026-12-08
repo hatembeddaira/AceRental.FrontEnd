@@ -1,0 +1,40 @@
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ar-dark);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.pager-btn:hover:not(:disabled),
+.pager-btn:focus-visible {
+  border-color: var(--ar-dark);
+}
+
+.pager-btn--active,
+.pager-btn--active:hover:not(:disabled) {
+  border-color: var(--ar-dark);
+  background: var(--ar-dark);
+  color: #fff;
+}
+
+.pager-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

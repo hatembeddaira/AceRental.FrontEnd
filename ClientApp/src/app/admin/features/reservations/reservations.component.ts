@@ -1,3 +1,4 @@
+import { StatusLabelPipe } from '../../../shared/pipes/status-label.pipe';
 import {LiveAnnouncer} from '@angular/cdk/a11y';
 import {AfterViewInit, Component, ElementRef, OnInit, ViewChild, inject} from '@angular/core';
 import {MatSort, Sort, MatSortModule} from '@angular/material/sort';
@@ -16,6 +17,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 @Component({
   selector: 'app-reservations.component',
   imports: [
+    StatusLabelPipe,
     MatTableModule, 
     MatSortModule, 
     RouterModule, 
@@ -84,7 +86,7 @@ export class ReservationsComponent implements OnInit, AfterViewInit  {
     }
   }
   onRowClicked(row : any) {
-    const urlTree = this.router.createUrlTree(['/admin/reservation/', row.Id]);
+    const urlTree = this.router.createUrlTree(['/backoffice/reservation/', row.Id]);
     const url = this.router.serializeUrl(urlTree);
     window.open(window.location.origin + url, '_blank');
   }

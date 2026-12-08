@@ -1,0 +1,56 @@
+@if (photos.length) {
+  <div class="album-grid">
+    @for (photo of visiblePhotos(); track photo.src; let i = $index) {
+      <button
+        type="button"
+        class="album-item"
+        [attr.aria-label]="'Agrandir la photo : ' + photo.alt"
+        (click)="open(i, $event.currentTarget)"
+      >
+        <img [src]="photo.src" [alt]="photo.alt" loading="lazy" />
+      </button>
+    }
+  </div>
+} @else {
+  <div class="album-grid" aria-hidden="true">
+    @for (item of placeholders(); track $index) {
+      <div class="album-item album-placeholder">
+        <i class="bi bi-camera"></i>
+        <span>Photo à venir</span>
+      </div>
+    }
+  </div>
+}
+
+@if (currentPhoto(); as photo) {
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Album photo" (click)="close()">
+    <button
+      #closeButton
+      type="button"
+      class="lightbox-btn lightbox-close"
+      aria-label="Fermer"
+      (click)="close()"
+    >
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+    @if (photos.length > 1) {
+      <button
+        type="button"
+        class="lightbox-btn lightbox-prev"
+        aria-label="Photo précédente"
+        (click)="previous(); $event.stopPropagation()"
+      >
+        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="lightbox-btn lightbox-next"
+        aria-label="Photo suivante"
+        (click)="next(); $event.stopPropagation()"
+      >
+        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+      </button>
+    }
+    <img [src]="photo.src" [alt]="photo.alt" (click)="$event.stopPropagation()" />
+  </div>
+}

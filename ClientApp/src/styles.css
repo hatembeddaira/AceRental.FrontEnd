@@ -1,65 +1,76 @@
 /* You can add global styles to this file, and also import other style files */
 
-.bg-dark{
-        background-color: #212529 !important;
+.bg-dark {
+  background-color: #212529 !important;
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: 'Open Sans', sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
 h2 {
-    font-size: 40px;
-    font-weight: 600;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    position: relative;
-    text-transform: capitalize;
-    z-index: 1;
-    line-height: 1.3;
-    font-family: 'Montserrat', sans-serif;
-    letter-spacing: 0;
-    margin: 25px 0 50px 0 ;
+  font-size: 40px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  position: relative;
+  text-transform: capitalize;
+  z-index: 1;
+  line-height: 1.3;
+  font-family: 'Roboto', sans-serif;
+  letter-spacing: 0;
+  margin: 25px 0 50px 0;
 }
 h2::after {
-    background: #fcdb16 none repeat scroll 0 0;
-    bottom: 0;
-    content: "";
-    height: 2px;
-    left: 0;
-    position: absolute;
-    width: 50px;
+  background: #fcdb16 none repeat scroll 0 0;
+  bottom: 0;
+  content: '';
+  height: 2px;
+  left: 0;
+  position: absolute;
+  width: 50px;
 }
 h3 {
-    font-size: 30px;
-    font-weight: 600;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    position: relative;
-    text-transform: capitalize;
-    z-index: 1;
-    line-height: 1.3;
-    font-family: 'Montserrat', sans-serif;
-    letter-spacing: 0;
-    margin: 25px 0 50px 0 ;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  position: relative;
+  text-transform: capitalize;
+  z-index: 1;
+  line-height: 1.3;
+  font-family: 'Roboto', sans-serif;
+  letter-spacing: 0;
+  margin: 25px 0 50px 0;
 }
 h3::after {
-    background: #fcdb16 none repeat scroll 0 0;
-    bottom: 0;
-    content: "";
-    height: 2px;
-    left: 0;
-    position: absolute;
-    width: 50px;
+  background: #fcdb16 none repeat scroll 0 0;
+  bottom: 0;
+  content: '';
+  height: 2px;
+  left: 0;
+  position: absolute;
+  width: 50px;
 }
-.container-xxl{
-    padding: 0 25px;
+.container-xxl {
+  padding: 0 25px;
 }
 
 .btn-yellow {
-    background-color: #fcdb16;
-    color: #333333 !important;
-    border: 2px solid #fcdb16;
-    height: 40px;
-    padding: 5px 35px;
+  background-color: #fcdb16;
+  color: #333333 !important;
+  border: 2px solid #fcdb16;
+  height: 40px;
+  padding: 5px 35px;
 }
 
 .btn-yellow.border {
@@ -74,24 +85,24 @@ h3::after {
   border: 2px solid #fcdb16;
 }
 
-.btn-yellow.effect:hover, 
- .btn-yellow.effect:focus {
+.btn-yellow.effect:hover,
+.btn-yellow.effect:focus {
   background: #ffffff none repeat scroll 0 0;
   /* border: 2px solid #ffffff; */
   color: #333333;
 }
 
-.btn-yellow:hover, 
- .btn-yellow:focus {
+.btn-yellow:hover,
+.btn-yellow:focus {
   color: #fcdb16 !important;
   background: transparent;
 }
 
 .btn-dark {
-    background-color: #212529;
-    color: #fcdb16 !important;
-    border: 2px solid #212529;
-    padding: 8px 35px;
+  background-color: #212529;
+  color: #fcdb16 !important;
+  border: 2px solid #212529;
+  padding: 8px 35px;
 }
 
 .btn-dark.border {
@@ -106,15 +117,15 @@ h3::after {
   border: 2px solid #212529;
 }
 
-.btn-dark.effect:hover, 
- .btn-dark.effect:focus {
+.btn-dark.effect:hover,
+.btn-dark.effect:focus {
   background: #ffffff none repeat scroll 0 0;
   /* border: 2px solid #ffffff; */
   color: #212529;
 }
 
-.btn-dark:hover, 
- .btn-dark:focus {
+.btn-dark:hover,
+.btn-dark:focus {
   color: #212529 !important;
   background: transparent;
 }
@@ -124,75 +135,74 @@ h3::after {
   padding: 4px 35px;
 }
 .btn-l {
-    text-transform: uppercase;
-    font-size: 18px;
-    font-weight: 500;
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    border-radius: 5px;
-    width: 100%;
+  text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 500;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  width: 100%;
 }
 .btn-m {
-    text-transform: uppercase;
-    font-size: 12px;
-    font-weight: 500;
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    border-radius: 5px;
-    width: 100%;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  width: 100%;
 }
 .btn-xs {
-    text-transform: uppercase;
-    font-size: 12px;
-    font-weight: 500;
-    -webkit-border-radius: 5px;
-    -moz-border-radius: 5px;
-    border-radius: 5px;
-    width: 100%;
-    padding: 8px 16px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  width: 100%;
+  padding: 8px 16px;
 }
 .mat-datepicker-toggle button {
-    margin-right: 7px;
+  margin-right: 7px;
 }
-input[type="checkbox"]{
-    font-size: 1.5rem;
-    margin: 7px 5px !important;
+input[type='checkbox'] {
+  font-size: 1.5rem;
+  margin: 7px 5px !important;
 }
-input[type="checkbox"]:checked{
-    background-color: #fcdb16;
-    border-color: #fcdb16;
+input[type='checkbox']:checked {
+  background-color: #fcdb16;
+  border-color: #fcdb16;
 }
-input[type="checkbox"]:focus {
-    border: var(--bs-border-width) solid var(--bs-border-color);;
-    outline: 0;
-    box-shadow: 0 0 0 .25rem transparent;
+input[type='checkbox']:focus {
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem transparent;
 }
-input[type="checkbox"]:not(:checked):focus{
-    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280, 0, 0, 0.25%29'/%3e%3c/svg%3e")
+input[type='checkbox']:not(:checked):focus {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280, 0, 0, 0.25%29'/%3e%3c/svg%3e");
 }
-input[type="checkbox"]:checked:focus {
-    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+input[type='checkbox']:checked:focus {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
 }
 
-
-input[type="radio"]{
-    font-size: 1.2rem;
-    margin: 7px 5px !important;
+input[type='radio'] {
+  font-size: 1.2rem;
+  margin: 7px 5px !important;
 }
-input[type="radio"]:checked{
-    background-color: #fcdb16;
-    border-color: #fcdb16;
+input[type='radio']:checked {
+  background-color: #fcdb16;
+  border-color: #fcdb16;
 }
-input[type="radio"]:focus {
-    border: var(--bs-border-width) solid var(--bs-border-color);;
-    outline: 0;
-    box-shadow: 0 0 0 .25rem transparent;
+input[type='radio']:focus {
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem transparent;
 }
-input[type="radio"]:not(:checked):focus{
-    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280, 0, 0, 0.25%29'/%3e%3c/svg%3e")
+input[type='radio']:not(:checked):focus {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280, 0, 0, 0.25%29'/%3e%3c/svg%3e");
 }
-input[type="radio"]:checked:focus {
-    --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+input[type='radio']:checked:focus {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
 }
 
 .mat-snack-bar-container,
@@ -229,20 +239,81 @@ input[type="radio"]:checked:focus {
   color: inherit !important;
 }
 .mat-button-toggle-appearance-standard .mat-button-toggle-label-content {
-    line-height: var(--mat-button-toggle-height, 15px) !important;
+  line-height: var(--mat-button-toggle-height, 15px) !important;
 }
-.mat-button-toggle-appearance-standard.mat-button-toggle-checked{
-    background-color: #212529 !important;
-    color: #fcdb16 !important;
-
+.mat-button-toggle-appearance-standard.mat-button-toggle-checked {
+  background-color: #212529 !important;
+  color: #fcdb16 !important;
 }
 :root {
+  /* Charte commune public / /backoffice */
+  --ar-dark: #212529;
+  --ar-yellow: #fcdb16;
+
   /* La hauteur par défaut est souvent de 56px. On la passe à 48px (ou 44px selon vos besoins) */
   --mat-form-field-container-height: 44px;
-  
+
   /* On ajuste le padding vertical pour que le texte reste bien centré */
   --mat-form-field-container-vertical-padding: 8px;
 }
-.mat-elevation-z8{
-    margin-bottom: 20px !important;
+.mat-elevation-z8 {
+  margin-bottom: 20px !important;
 }
+
+/* Tableaux Material : charte commune (en-tête sombre, accent jaune, lignes claires) */
+table.mat-mdc-table,
+mat-table.mat-mdc-table {
+  --mat-table-background-color: #fff;
+  --mat-table-header-container-height: 48px;
+  --mat-table-row-item-container-height: 52px;
+  --mat-table-header-headline-color: var(--ar-yellow);
+  --mat-table-header-headline-font: 'Barlow Condensed', sans-serif;
+  --mat-table-header-headline-size: 14px;
+  --mat-table-header-headline-weight: 700;
+  --mat-table-header-headline-tracking: 0.5px;
+  --mat-table-row-item-label-text-color: var(--ar-dark);
+  --mat-table-row-item-label-text-font: 'Roboto', sans-serif;
+  --mat-table-row-item-label-text-size: 15px;
+  --mat-table-row-item-outline-color: #e9ecef;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: 0 6px 24px rgba(33, 37, 41, 0.1);
+}
+
+.mat-mdc-table .mat-mdc-header-row {
+  background: var(--ar-dark);
+}
+
+.mat-mdc-table .mat-mdc-header-cell {
+  border-bottom: 2px solid var(--ar-yellow);
+  text-transform: uppercase;
+}
+
+.mat-mdc-table .mat-sort-header-arrow {
+  color: var(--ar-yellow);
+}
+
+.mat-mdc-table .mat-mdc-row:hover {
+  background: rgba(252, 219, 22, 0.14);
+}
+
+.mat-mdc-table .mat-mdc-cell a {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.mat-mdc-table .mat-mdc-cell a:hover,
+.mat-mdc-table .mat-mdc-cell a:focus-visible {
+  box-shadow: inset 0 -2px 0 var(--ar-yellow);
+}
+.mb-3 {
+  min-width: 330px !important;
+}
+
+/* Modale du devis : angles droits (la forme du conteneur Material ne se règle qu'en global). */
+.devis-dialog {
+  --mat-dialog-container-shape: 0;
+}
+

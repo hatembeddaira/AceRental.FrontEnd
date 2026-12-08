@@ -69,10 +69,6 @@
   width: 70px;
   background-color: transparent !important;
 }
-.mat-mdc-table{
-  background-color: rgb(248 248 248);
-}
-
 .mat-column-UnitPrice input {
   width: 70px;
   background-color: transparent !important;
@@ -81,3 +77,29 @@
   flex: 0 0 40px; 
   
 }
+
+/* Le tableau suit les coins arrondis de la carte qui le contient. */
+.items-card {
+  overflow: hidden;
+}
+
+.reservation-action-cell {
+  margin-bottom: 10px;
+}
+
+.reservation-action-cell .bi {
+  margin-right: 4px;
+}
+
+
+.reservation-locked {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 15px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--ar-yellow);
+  background: #f8f9fa;
+  color: var(--ar-dark);
+}
+

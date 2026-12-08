@@ -37,9 +37,13 @@ export class QuoteService {
 
  
 
-  generateQuote(payload: { reservationId: string }): Observable<QuoteDto | null> {
+  /** Génère le devis (statut Devis) et l'envoie par e-mail au client avec le PDF joint. */
+  generateQuote(payload: { reservationId: string; pdfBase64?: string }): Observable<QuoteDto | null> {
     return this.http
-      .post<QuoteDto | { '@odata.context'?: string; value: QuoteDto }>(this.apiUrl, payload)
+      .post<QuoteDto | { '@odata.context'?: string; value: QuoteDto }>(this.apiUrl, {
+        ReservationId: payload.reservationId,
+        PdfBase64: payload.pdfBase64,
+      })
       .pipe(
         map(response => {
           if (!response) {

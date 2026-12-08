@@ -1,0 +1,31 @@
+<form class="newsletter" (submit)="submit($event)">
+  <label class="visually-hidden" for="newsletter-email">Adresse e-mail</label>
+  <div class="newsletter-row">
+    <input
+      id="newsletter-email"
+      type="email"
+      name="email"
+      required
+      maxlength="254"
+      autocomplete="email"
+      placeholder="Votre adresse e-mail"
+      [value]="email()"
+      (input)="email.set($any($event.target).value)"
+    />
+    <button type="submit" [disabled]="status() === 'loading'">
+      {{ status() === 'loading' ? 'Envoi…' : "S'inscrire" }}
+    </button>
+  </div>
+  <p class="newsletter-consent">
+    En vous inscrivant, vous acceptez de recevoir nos actualités et nos offres. Vous pouvez vous
+    désinscrire à tout moment.
+  </p>
+  <p
+    class="newsletter-status"
+    [class.newsletter-status--error]="status() === 'error'"
+    role="status"
+    aria-live="polite"
+  >
+    {{ message() }}
+  </p>
+</form>

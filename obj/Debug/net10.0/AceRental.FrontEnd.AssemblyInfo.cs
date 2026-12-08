@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AceRental.FrontEnd")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+55181cf6f20da7b507da172e1a7bf81a6e729a4a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7d4b48a5821df00d0f90483c5b11a1dca69ac526")]
 [assembly: System.Reflection.AssemblyProductAttribute("AceRental.FrontEnd")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AceRental.FrontEnd")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

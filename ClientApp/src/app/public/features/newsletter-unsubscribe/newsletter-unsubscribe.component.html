@@ -1,0 +1,28 @@
+<div class="container-xxl pb-5">
+  <h2>Désinscription de la newsletter</h2>
+
+  @switch (status()) {
+    @case ('success') {
+      <p class="fs-5" role="status">Vous êtes bien désinscrit(e). Vous ne recevrez plus nos e-mails.</p>
+      <a routerLink="/" class="btn btn-dark effect btn-m">Retour à l'accueil</a>
+    }
+    @case ('invalid') {
+      <p class="fs-5" role="alert">Ce lien de désinscription n'est pas valide.</p>
+      <a routerLink="/" class="btn btn-dark effect btn-m">Retour à l'accueil</a>
+    }
+    @default {
+      <p class="fs-5">Confirmez-vous ne plus vouloir recevoir notre newsletter ?</p>
+      @if (status() === 'error') {
+        <p role="alert" class="text-danger">Une erreur est survenue. Réessayez plus tard.</p>
+      }
+      <button
+        type="button"
+        class="btn btn-dark effect btn-m"
+        [disabled]="status() === 'loading'"
+        (click)="confirm()"
+      >
+        {{ status() === 'loading' ? 'Envoi…' : 'Me désinscrire' }}
+      </button>
+    }
+  }
+</div>

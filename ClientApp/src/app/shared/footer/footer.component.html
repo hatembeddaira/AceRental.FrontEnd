@@ -1,0 +1,35 @@
+<footer class="app-footer">
+  <div class="container-xxl">
+    <div class="row">
+      <div class="col-12 col-md-3">
+        <h5 class="app-footer__title">A votre service en Ile-de-France</h5>
+        <p>
+          Notre service commercial vous répond 6/7 jours du lundi au samedi de 10h00 à 19h00 au
+          {{ phoneLabel }}.
+        </p>
+      </div>
+      <div class="col-6 col-md-3">
+        <h5 class="app-footer__title">Infos utiles</h5>
+        <ul class="app-footer__links">
+          <li>Contactez-nous</li>
+          <li>Qui sommes-nous ?</li>
+          <li>Nos services</li>
+          <li><a routerLink="/album">Album photo</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h5 class="app-footer__title">Mon compte</h5>
+        <ul class="app-footer__links">
+          @if (authService.canAccess(permission.RESERVATION_READ_PERMISSION)) {
+            <li><a routerLink="/reservations">Mes réservations</a></li>
+          }
+          <li>Mes adresses</li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-3">
+        <h5 class="app-footer__title">Suivez-nous</h5>
+        <app-social-links />
+      </div>
+    </div>
+  </div>
+</footer>

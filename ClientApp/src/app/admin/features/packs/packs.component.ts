@@ -59,7 +59,7 @@ export class PacksComponent implements OnInit, AfterViewInit {
     }
   }
   onRowClicked(row : any) {
-    const urlTree = this.router.createUrlTree(['/admin/pack/', row.Id]);
+    const urlTree = this.router.createUrlTree(['/backoffice/pack/', row.Id]);
     const url = this.router.serializeUrl(urlTree);
     window.open(window.location.origin + url, '_blank');
   }

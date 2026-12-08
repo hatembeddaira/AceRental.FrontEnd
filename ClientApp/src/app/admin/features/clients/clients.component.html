@@ -7,7 +7,7 @@
             </mat-form-field>
         </div>
         <div class="col-md-2">
-            <button type="button" routerLink="/admin/client" class="btn btn-dark effect btn-m">Créer</button>
+            <button type="button" routerLink="/backoffice/client" class="btn btn-dark effect btn-m">Créer</button>
         </div>
     </div>
     <table mat-table [dataSource]="dataSource" matSort (matSortChange)="announceSortChange($event)"
@@ -45,7 +45,7 @@
         <!-- <ng-container matColumnDef="edit">
             <th mat-header-cell *matHeaderCellDef></th>
             <td mat-cell *matCellDef="let element">
-                <a type="button" [routerLink]="['/admin/client/', element.Id]" target="_blank"
+                <a type="button" [routerLink]="['/backoffice/client/', element.Id]" target="_blank"
                     class="btn btn-dark effect btn-xs">Afficher</a>
             </td>
         </ng-container> -->

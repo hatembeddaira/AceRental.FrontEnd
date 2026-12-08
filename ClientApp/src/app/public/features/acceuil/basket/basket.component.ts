@@ -1,3 +1,4 @@
+import { StatusLabelPipe } from '../../../../shared/pipes/status-label.pipe';
 import { ChangeDetectorRef, Component, OnInit, signal } from '@angular/core';
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatDatepickerModule } from "@angular/material/datepicker";
@@ -18,6 +19,7 @@ import { AuthService } from '../../../../core/auth.service';
   selector: 'app-reservation.component',
   providers: [{provide: MAT_DATE_LOCALE, useValue: 'fr-FR'}, provideNativeDateAdapter()],
   imports: [
+    StatusLabelPipe,
     MatFormFieldModule, 
     MatDatepickerModule,
     FormsModule, 

@@ -9,6 +9,11 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'lumiere', renderMode: RenderMode.Prerender },
 
   // Routes dynamiques et admin rendues côté serveur
-  { path: 'admin/**', renderMode: RenderMode.Server },
-  { path: '**', renderMode: RenderMode.Server }
+  // Pages protégées rendues uniquement dans le navigateur : le serveur ne voit pas le jeton
+  // stocké dans localStorage et redirigerait vers /login (nouvel onglet, rechargement).
+  { path: 'backoffice/**', renderMode: RenderMode.Client },
+  { path: 'reservations', renderMode: RenderMode.Client },
+  { path: 'reservation', renderMode: RenderMode.Client },
+  { path: 'reservation/**', renderMode: RenderMode.Client },
+  { path: '**', renderMode: RenderMode.Server },
 ];

@@ -1,0 +1,7 @@
+.pdf-dialog-content {
+  min-width: min(900px, 85vw);
+  /* Seul le visualiseur PDF défile : pas de second ascenseur dans la modale. */
+  max-height: none;
+  overflow: hidden;
+  padding-top: 20px !important;
+}

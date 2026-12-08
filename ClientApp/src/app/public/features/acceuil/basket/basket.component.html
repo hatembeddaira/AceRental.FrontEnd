@@ -157,11 +157,11 @@
                     </div>
                     <div class="ligne">
                         <div class="ligne-col title">Statut Logistique :</div>
-                        <div class="ligne-col value">{{basket().LogisticStatus}}</div>
+                        <div class="ligne-col value">{{basket().LogisticStatus | statusLabel: 'logistic'}}</div>
                     </div>
                     <div class="ligne">
                         <div class="ligne-col title">Statut Financier :</div>
-                        <div class="ligne-col value">{{basket().FinancialStatus}}</div>
+                        <div class="ligne-col value">{{basket().FinancialStatus | statusLabel: 'financial'}}</div>
                     </div>
                     <div class="ligne">
                         <div class="ligne-col title">Date création</div>

@@ -1,0 +1,86 @@
+@switch (status()) {
+  @case ('loading') {
+    <p class="timeline-state" role="status">Chargement de l'historique…</p>
+  }
+  @case ('error') {
+    <p class="timeline-state timeline-state--error" role="alert">L'historique n'a pas pu être chargé.</p>
+  }
+  @default {
+    @for (group of days(); track group.day.getTime(); let firstDay = $first) {
+      <section class="timeline-day">
+        <h4 class="timeline-day-title">{{ group.day | date: 'EEEE d MMMM y' }}</h4>
+        <ol class="timeline">
+          @for (step of group.steps; track $index; let firstStep = $first) {
+            <li class="timeline-step" [class.timeline-step--latest]="firstDay && firstStep">
+              <time class="timeline-time" [attr.datetime]="step.date.toISOString()">
+                {{ step.date | date: 'HH:mm' }}
+              </time>
+              @switch (step.kind) {
+                @case ('created') {
+                  <span class="timeline-tag timeline-tag--created">Création</span>
+                  <span class="timeline-change">Réservation créée</span>
+                }
+                @case ('quote') {
+                  <span class="timeline-tag">Devis</span>
+                  <span class="timeline-change">
+                    Devis n° {{ step.quote!.QuoteNumber }} · {{ euro(quoteTotalTTC(step.quote!)) }} TTC
+                    @if (step.quote!.IsArchived) {
+                      <span class="timeline-old">(annulé)</span>
+                    }
+                    <button type="button" class="btn btn-link p-0" (click)="openQuote(step.quote!)">
+                      <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Voir le devis
+                    </button>
+                  </span>
+                }
+                @case ('invoice') {
+                  <span class="timeline-tag">Facture</span>
+                  <span class="timeline-change">
+                    {{ invoiceType(step.invoice!) }} n° {{ step.invoice!.InvoiceNumber }} ·
+                    {{ euro(invoiceTotalTTC(step.invoice!)) }} TTC ·
+                    <span [class.timeline-old]="!step.invoice!.IsPaid">
+                      {{ step.invoice!.IsPaid ? 'payée' : 'non payée' }}
+                    </span>
+                    <button type="button" class="btn btn-link p-0" (click)="openInvoice(step.invoice!)">
+                      <i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Voir la facture
+                    </button>
+                  </span>
+                }
+                @case ('payment') {
+                  <span class="timeline-tag timeline-tag--financial">Paiement</span>
+                  <span class="timeline-change">
+                    <strong>{{ euro(step.payment!.Amount) }}</strong>
+                    · {{ paymentType(step.payment!) }} · {{ paymentMethod(step.payment!) }}
+                    @if (step.payment!.TransactionId) {
+                      <span class="timeline-old">· réf. {{ step.payment!.TransactionId }}</span>
+                    }
+                  </span>
+                }
+                @default {
+                  <span class="timeline-tag" [class]="'timeline-tag--' + step.kind">
+                    {{ step.kind === 'logistic' ? 'Logistique' : 'Financier' }}
+                  </span>
+                  <span class="timeline-change">
+                    @if (step.from) {
+                      <span class="timeline-old">{{ step.from | statusLabel: $any(step.kind) }}</span>
+                      <i class="bi bi-arrow-right" aria-label="devient"></i>
+                    }
+                    <strong>{{ step.to | statusLabel: $any(step.kind) }}</strong>
+                  </span>
+                }
+              }
+            </li>
+          }
+        </ol>
+      </section>
+    }
+    @if (hiddenCount() > 0) {
+      <button type="button" class="timeline-toggle" (click)="expanded.set(!expanded())" [attr.aria-expanded]="expanded()">
+        @if (expanded()) {
+          Réduire l'historique
+        } @else {
+          Afficher tout l'historique ({{ hiddenCount() }} de plus)
+        }
+      </button>
+    }
+  }
+}

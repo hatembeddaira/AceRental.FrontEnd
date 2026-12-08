@@ -21,8 +21,7 @@ private readonly http = inject(HttpClient);
     
     return this.http
       .get<PackDetailsDto | { '@odata.context'?: string; value: PackDetailsDto }>(`${this.apiUrl}(${id})`, {
-            params: new HttpParams()
-                .set('$expand', 'Client,Payments,Quotes,Invoices,Services($expand=Service),Packs($expand=Pack),Equipments($expand=Equipment)')
+            params: new HttpParams().set('$expand', 'Items($expand=Equipment)')
         })
       .pipe(
         map(response => {
@@ -36,4 +35,20 @@ private readonly http = inject(HttpClient);
         })
       );
   }
+
+  create(pack: PackPayload): Observable<PackDetailsDto> {
+    return this.http.post<PackDetailsDto>(this.apiUrl, pack);
+  }
+
+  update(id: string, pack: PackPayload): Observable<unknown> {
+    return this.http.patch(`${this.apiUrl}(${id})`, pack);
+  }
+}
+
+export interface PackPayload {
+  reference: string;
+  name: string;
+  description: string;
+  dailyPriceHT: number;
+  items: { equipmentId: string; quantity: number }[];
 }

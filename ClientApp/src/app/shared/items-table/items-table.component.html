@@ -1,0 +1,111 @@
+<div class="card border-dark">
+  <div class="card-header">
+    <div class="row">
+      <div class="col-md-9">
+        <mat-form-field appearance="outline" style="width: 100%">
+          <input
+            matInput
+            placeholder="Recherche référence / nom / type"
+            [formControl]="search"
+            [matAutocomplete]="auto"
+          />
+        </mat-form-field>
+        <mat-autocomplete
+          #auto="matAutocomplete"
+          autoActiveFirstOption
+          [displayWith]="display"
+          (optionSelected)="select($event.option.value)"
+        >
+          @for (option of suggestions(); track option.Id) {
+            <mat-option [value]="option">{{ option.Reference }} — {{ option.Name }} ({{ option.Type }})</mat-option>
+          }
+        </mat-autocomplete>
+      </div>
+      <div class="col-md-3" style="align-content: center; text-align: center">
+        <button type="button" class="btn btn-dark effect btn-m" [disabled]="!selected()" (click)="add()">
+          Ajouter
+        </button>
+      </div>
+    </div>
+  </div>
+  <mat-table
+    [dataSource]="dataSource"
+    matSort
+    (matSortChange)="announceSortChange($event)"
+    class="mat-elevation-z8"
+  >
+    <ng-container matColumnDef="Reference">
+      <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by reference">
+        Reference
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element"
+        ><a>{{ element.Reference }}</a></mat-cell
+      >
+    </ng-container>
+    <ng-container matColumnDef="Name">
+      <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by Name">
+        Nom du produit
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">{{ element.Name }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Quantity">
+      <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by Quantity">
+        Quantité
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <input
+          matInput
+          type="number"
+          class="border-0 text-center"
+          min="1"
+          [(ngModel)]="element.Quantity"
+          (ngModelChange)="updateRow(element)"
+          aria-label="Quantité"
+        />
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="UnitPrice">
+      <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by UnitPrice">
+        Prix unitaire
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        @if (priceEditable()) {
+          <input
+            matInput
+            type="text"
+            class="border-0 text-center"
+            min="0"
+            [(ngModel)]="element.UnitPrice"
+            (ngModelChange)="updateRow(element)"
+            aria-label="Prix unitaire"
+          />
+        } @else {
+          <span class="unit-price">{{ element.UnitPrice }}</span>
+        }
+        €
+      </mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Type">
+      <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Trier par Type">
+        Type
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">{{ element.Type }}</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="TotalHT">
+      <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Trier par TotalHT">
+        TotalHT
+      </mat-header-cell>
+      <mat-cell *matCellDef="let element">{{ element.TotalHT }}€</mat-cell>
+    </ng-container>
+    <ng-container matColumnDef="Delete">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell *matCellDef="let element">
+        <button type="button" class="delete-button" aria-label="Retirer la ligne" (click)="remove(element)">
+          <i class="bi bi-trash" aria-hidden="true"></i>
+        </button>
+      </mat-cell>
+    </ng-container>
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+  </mat-table>
+</div>

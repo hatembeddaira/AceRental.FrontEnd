@@ -1,0 +1,42 @@
+﻿.devis-page {
+  padding-bottom: 30px;
+}
+
+.devis-back {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.devis-info {
+  margin: 0;
+  color: #6c757d;
+}
+
+.devis-info--error {
+  color: #dc3545;
+}
+
+/* L'aperçu suit les coins arrondis de la carte. */
+.devis-preview {
+  overflow: hidden;
+}
+
+.devis-recipient {
+  margin-left: 4px;
+  color: #6c757d;
+}
+
+/* --- Affichage en modale --- */
+.devis-dialog-content {
+  min-width: min(900px, 85vw);
+  /* Seul le visualiseur PDF défile : pas de second ascenseur dans la modale. */
+  max-height: none;
+  overflow: hidden;
+  padding-top: 20px !important;
+}
+
+/* Pas d'arrondis sur l'aperçu dans la modale. */
+:host-context(.devis-dialog) .devis-preview {
+  border-radius: 0;
+}

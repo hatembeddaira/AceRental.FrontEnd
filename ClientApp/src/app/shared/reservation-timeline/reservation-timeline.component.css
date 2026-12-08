@@ -1,0 +1,116 @@
+.timeline-day + .timeline-day {
+  margin-top: 12px;
+}
+
+.timeline-day-title {
+  margin: 0 0 6px;
+  padding: 0;
+  color: #6c757d;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.timeline-day-title::first-letter {
+  text-transform: uppercase;
+}
+
+.timeline-day-title::after {
+  display: none;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid #dee2e6;
+  list-style: none;
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+/* Point sur la ligne verticale */
+.timeline-step::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -20px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #adb5bd;
+  transform: translateY(-50%);
+}
+
+.timeline-step--latest::before {
+  background: var(--ar-yellow);
+  box-shadow: 0 0 0 1px var(--ar-dark);
+}
+
+.timeline-time {
+  flex: 0 0 40px;
+  color: #6c757d;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-tag {
+  flex: 0 0 auto;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f1f3f5;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.timeline-tag--financial {
+  background: #e7f5ec;
+}
+
+.timeline-tag--created {
+  background: #fff8cc;
+}
+
+.timeline-change {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.timeline-old {
+  color: #6c757d;
+}
+
+.timeline-toggle {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ar-dark);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--ar-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.timeline-state {
+  margin: 0;
+  color: #6c757d;
+}
+
+.timeline-state--error {
+  color: #dc3545;
+}

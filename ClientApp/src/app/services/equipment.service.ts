@@ -4,7 +4,6 @@ import { map, Observable, tap } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 import { EquipmentsDto } from '../interfaces/equipment-dto';
 
-
 @Injectable({
   providedIn: 'root',
 })
@@ -14,16 +13,17 @@ export class EquipmentService {
 
   get(): Observable<EquipmentsDto[]> {
     return this.http.get<{ '@odata.context'?: string; value: EquipmentsDto[] }>(this.apiUrl).pipe(
-      map(response => response.value || []),
-      tap(() => null)
+      map((response) => response.value || []),
+      tap(() => null),
     );
   }
   getById(id: string): Observable<EquipmentsDto | null> {
-    
     return this.http
-      .get<EquipmentsDto | { '@odata.context'?: string; value: EquipmentsDto }>(`${this.apiUrl}(${id})`)
+      .get<
+        EquipmentsDto | { '@odata.context'?: string; value: EquipmentsDto }
+      >(`${this.apiUrl}(${id})`)
       .pipe(
-        map(response => {
+        map((response) => {
           if (!response) {
             return null;
           }
@@ -31,22 +31,26 @@ export class EquipmentService {
           //   return response.value || null;
           // }
           return response as EquipmentsDto;
-        })
+        }),
       );
   }
 
- 
-
-  insertOrUpdate(equipment : EquipmentsDto)
-  {
-    return this.http.post<{ url: string }>('https://api.monsite.com/api/files/upload', equipment);
+  create2(equipment: EquipmentsDto): Observable<EquipmentsDto> {
+    return this.http.post<EquipmentsDto>(this.apiUrl, equipment);
   }
-  
-//   uploadProduitFiles(files: File[]) {
-//     const formData = new FormData();
-//     files.forEach(file => {
-//       formData.append('file', file);
-//     })
-//     return this.http.post<{ url: string }>('https://api.monsite.com/api/files/upload', formData);
-//   }
+
+  create(equipment: object): Observable<EquipmentsDto> {
+    return this.http.post<EquipmentsDto>(this.apiUrl, equipment);
+  }
+  update(id: string, equipment: object): Observable<EquipmentsDto> {
+    return this.http.put<EquipmentsDto>(`${this.apiUrl}(${id})`, equipment);
+  }
+
+  //   uploadProduitFiles(files: File[]) {
+  //     const formData = new FormData();
+  //     files.forEach(file => {
+  //       formData.append('file', file);
+  //     })
+  //     return this.http.post<{ url: string }>('https://api.monsite.com/api/files/upload', formData);
+  //   }
 }

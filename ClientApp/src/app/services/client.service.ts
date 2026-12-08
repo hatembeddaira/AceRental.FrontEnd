@@ -35,4 +35,21 @@ export class ClientService {
         })
       );
   }
+
+  create(client: ClientPayload): Observable<unknown> {
+    return this.http.post(this.apiUrl, client);
+  }
+}
+
+export interface ClientPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  raisonSociale: string;
+  phoneNumber: string;
+  telNumber: string;
+  address: string;
+  complementAdresse: string;
+  city: string;
+  postalCode: string;
 }
